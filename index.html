@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Nisha — My Decent Girl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0B0C;
+    --ink-soft:#1c1b1a;
+    --cream:#F7F1E8;
+    --cream-card:#EDE4D3;
+    --gold:#C9A24B;
+    --gold-soft:#E4CE96;
+    --gold-brown:#8A7654;
+    --white:#FFFFFF;
+    --shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--cream);
+    font-family:'Cormorant Garamond', serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2,.script{
+    font-family:'Dancing Script', cursive;
+    font-weight:600;
+  }
+
+  .label{
+    font-family:'Marcellus', serif;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    color:var(--gold);
+  }
+
+  a{color:inherit;}
+
+  /* ---------- Ambient gold particles ---------- */
+  #particle-field{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    overflow:hidden;
+  }
+  .particle{
+    position:absolute;
+    background:var(--gold-soft);
+    border-radius:50%;
+    opacity:0.5;
+    filter: blur(0.3px);
+    animation: drift linear infinite;
+  }
+  @keyframes drift{
+    0%   { transform: translateY(0) translateX(0); opacity:0; }
+    10%  { opacity:0.55; }
+    90%  { opacity:0.4; }
+    100% { transform: translateY(-120vh) translateX(20px); opacity:0; }
+  }
+
+  /* ---------- Layout shell ---------- */
+  section{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    padding:7rem 6vw;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+  }
+
+  .chapter{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    margin-bottom:2.2rem;
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  .chapter.in-view{ opacity:1; transform:translateY(0); }
+  .chapter .line{
+    height:1px;
+    width:38px;
+    background:linear-gradient(90deg, transparent, var(--gold));
+  }
+  .chapter .line.right{ background:linear-gradient(90deg, var(--gold), transparent); }
+  .chapter-title{
+    font-family:'Dancing Script', cursive;
+    font-size:1.4rem;
+    color:var(--gold-soft);
+  }
+
+  /* ---------- Hero ---------- */
+  #hero{
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(201,162,75,0.14), transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(201,162,75,0.08), transparent 50%),
+      var(--ink);
+  }
+  .hero-name{
+    font-size:clamp(2.6rem, 9vw, 5.2rem);
+    line-height:1.15;
+    margin:0 0 1.1rem 0;
+    background:linear-gradient(180deg, var(--white), var(--gold-soft) 120%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    opacity:0;
+    animation: reveal 1.4s ease forwards 0.3s;
+  }
+  .hero-sub{
+    max-width:520px;
+    font-size:clamp(1.05rem, 2.6vw, 1.3rem);
+    font-style:italic;
+    color:var(--cream);
+    opacity:0;
+    animation: reveal 1.4s ease forwards 0.9s;
+  }
+  @keyframes reveal{
+    from{ opacity:0; transform:translateY(16px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .scroll-cue{
+    margin-top:3.4rem;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.5rem;
+    opacity:0;
+    animation: reveal 1.2s ease forwards 1.6s;
+  }
+  .scroll-cue span{
+    font-family:'Marcellus', serif;
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--gold-brown);
+  }
+  .scroll-cue .dash{
+    width:1px;
+    height:34px;
+    background:var(--gold);
+    animation:pulseDash 2s ease-in-out infinite;
+  }
+  @keyframes pulseDash{
+    0%,100%{ transform:scaleY(1); opacity:0.5; }
+    50%{ transform:scaleY(0.55); opacity:1; }
+  }
+
+  /* ---------- Compliments (Section 1 continued) ---------- */
+  #compliments{
+    background:var(--ink);
+    gap:2.6rem;
+  }
+  .compliment{
+    max-width:640px;
+    font-size:clamp(1.15rem, 2.6vw, 1.55rem);
+    font-style:italic;
+    color:var(--cream);
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity 1s ease, transform 1s ease;
+    position:relative;
+    padding:0 1rem;
+  }
+  .compliment.in-view{ opacity:1; transform:translateY(0); }
+  .compliment::before,
+  .compliment::after{
+    content:'';
+    display:block;
+    width:26px;
+    height:1px;
+    background:var(--gold);
+    margin:0.9rem auto 0;
+    opacity:0.7;
+  }
+  .compliment::before{ margin-bottom:0.9rem; margin-top:0; }
+
+  /* ---------- Favourites ---------- */
+  #favourites{
+    background:
+      radial-gradient(circle at 80% 10%, rgba(201,162,75,0.10), transparent 45%),
+      var(--ink);
+  }
+  .fav-heading{
+    font-size:clamp(2rem, 6vw, 3rem);
+    margin-bottom:0.6rem;
+  }
+  .fav-heading + p{
+    color:var(--gold-brown);
+    font-style:italic;
+    margin-bottom:3.2rem;
+    font-size:1.05rem;
+  }
+  .fav-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
+    gap:1.4rem;
+    max-width:920px;
+    width:100%;
+  }
+  .fav-card{
+    background:linear-gradient(160deg, var(--cream-card), #E2D6BC);
+    color:var(--ink);
+    border-radius:6px;
+    padding:1.5rem 1.1rem 1.3rem;
+    cursor:pointer;
+    box-shadow:0 10px 26px rgba(0,0,0,0.35);
+    position:relative;
+    transform:rotate(var(--tilt, -2deg));
+    transition:transform 0.35s ease, box-shadow 0.35s ease;
+    opacity:0;
+    animation: reveal 0.9s ease forwards;
+    animation-delay: var(--d, 0s);
+    user-select:none;
+  }
+  .fav-card:nth-child(odd){ --tilt:-2.4deg; }
+  .fav-card:nth-child(even){ --tilt:2.2deg; }
+  .fav-card:hover, .fav-card.tapped{
+    transform:rotate(0deg) translateY(-6px) scale(1.035);
+    box-shadow:0 18px 34px rgba(201,162,75,0.28);
+  }
+  .fav-card .pin{
+    position:absolute;
+    top:-7px; left:50%;
+    transform:translateX(-50%);
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 2px 6px rgba(0,0,0,0.4);
+  }
+  .fav-icon{ font-size:1.9rem; display:block; margin-bottom:0.55rem; }
+  .fav-name{
+    font-family:'Marcellus', serif;
+    font-size:0.92rem;
+    letter-spacing:0.02em;
+    margin-bottom:0.5rem;
+    display:block;
+  }
+  .fav-desc{
+    font-size:0.92rem;
+    font-style:italic;
+    line-height:1.4;
+    color:var(--ink-soft);
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height 0.4s ease, opacity 0.4s ease, margin 0.4s ease;
+  }
+  .fav-card.tapped .fav-desc,
+  .fav-card:hover .fav-desc{
+    max-height:120px;
+    opacity:1;
+    margin-top:0.2rem;
+  }
+
+  /* ---------- Why You're Special ---------- */
+  #special{
+    background:var(--cream);
+    color:var(--ink);
+  }
+  .special-line{
+    max-width:600px;
+    font-size:clamp(1.2rem, 3vw, 1.7rem);
+    font-style:italic;
+    margin-bottom:2rem;
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  .special-line.in-view{ opacity:1; transform:translateY(0); }
+  .special-line b{
+    font-style:normal;
+    font-family:'Dancing Script', cursive;
+    color:var(--gold-brown);
+    font-weight:600;
+  }
+
+  /* ---------- Final letter ---------- */
+  #final{
+    background:
+      radial-gradient(ellipse at 50% 100%, rgba(201,162,75,0.14), transparent 55%),
+      var(--ink);
+  }
+  .letter{
+    max-width:600px;
+    background:rgba(255,255,255,0.02);
+    border:1px solid rgba(201,162,75,0.25);
+    border-radius:10px;
+    padding:2.6rem 2rem;
+    font-size:clamp(1.05rem, 2.4vw, 1.28rem);
+    line-height:1.75;
+    color:var(--cream);
+    box-shadow:var(--shadow);
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity 1.1s ease, transform 1.1s ease;
+  }
+  .letter.in-view{ opacity:1; transform:translateY(0); }
+  .letter .sign{
+    display:block;
+    margin-top:1.4rem;
+    font-family:'Dancing Script', cursive;
+    font-size:1.6rem;
+    color:var(--gold-soft);
+  }
+
+  .made-with{
+    margin-top:2.6rem;
+    font-size:0.95rem;
+    color:var(--gold-brown);
+    font-style:italic;
+  }
+
+  .replay-btn{
+    margin-top:2.2rem;
+    background:transparent;
+    border:1px solid var(--gold);
+    color:var(--gold-soft);
+    font-family:'Marcellus', serif;
+    letter-spacing:0.08em;
+    font-size:0.85rem;
+    padding:0.85rem 1.8rem;
+    border-radius:30px;
+    cursor:pointer;
+    transition:background 0.35s ease, color 0.35s ease, transform 0.3s ease;
+  }
+  .replay-btn:hover{
+    background:var(--gold);
+    color:var(--ink);
+    transform:translateY(-2px);
+  }
+  .replay-btn:focus-visible,
+  .fav-card:focus-visible{
+    outline:2px solid var(--gold-soft);
+    outline-offset:3px;
+  }
+
+  @media (max-width:520px){
+    section{ padding:5.2rem 6vw; }
+    .fav-grid{ grid-template-columns:repeat(2, 1fr); }
+    .letter{ padding:2rem 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="particle-field"></div>
+
+<!-- ===================== SECTION 1: HERO ===================== -->
+<section id="hero">
+  <h1 class="hero-name">For Nisha —<br/>My Decent Girl 🤍</h1>
+  <p class="hero-sub">Some people are beautiful to look at, but some have a beauty that stays in your thoughts.</p>
+  <div class="scroll-cue">
+    <span>scroll</span>
+    <div class="dash"></div>
+  </div>
+</section>
+
+<!-- Compliments continue Section 1 -->
+<section id="compliments">
+  <div class="chapter">
+    <span class="line"></span>
+    <span class="chapter-title">for the girl who stands out</span>
+    <span class="line right"></span>
+  </div>
+
+  <p class="compliment">There's a quiet elegance in you that doesn't ask for attention, yet somehow always gets noticed.</p>
+  <p class="compliment">Your beauty isn't loud; it has the kind of presence that people remember long after you leave.</p>
+  <p class="compliment">You carry a softness that makes even ordinary moments feel a little more beautiful.</p>
+  <p class="compliment">Some faces are attractive, but yours has a personality written into it.</p>
+  <p class="compliment">You have that rare kind of charm that becomes more beautiful the more someone knows you.</p>
+  <p class="compliment">If grace had a personality, I think it would look a little like you.</p>
+</section>
+
+<!-- ===================== SECTION 2: FAVOURITES ===================== -->
+<section id="favourites">
+  <div class="chapter">
+    <span class="line"></span>
+    <span class="chapter-title">things that feel like nisha</span>
+    <span class="line right"></span>
+  </div>
+  <h2 class="fav-heading">A Few Things That Make Nisha… Nisha.</h2>
+  <p>tap a card ✨</p>
+
+  <div class="fav-grid" id="fav-grid">
+    <div class="fav-card" tabindex="0" style="--d:0.05s">
+      <span class="pin"></span>
+      <span class="fav-icon">🖤</span>
+      <span class="fav-name">Black Colour</span>
+      <span class="fav-desc">Because apparently black isn't just a colour… it's a personality.</span>
+    </div>
+    <div class="fav-card" tabindex="0" style="--d:0.12s">
+      <span class="pin"></span>
+      <span class="fav-icon">🍽️</span>
+      <span class="fav-name">Food</span>
+      <span class="fav-desc">Good food + Nisha = a very serious love story.</span>
+    </div>
+    <div class="fav-card" tabindex="0" style="--d:0.19s">
+      <span class="pin"></span>
+      <span class="fav-icon">🍛</span>
+      <span class="fav-name">Biryani</span>
+      <span class="fav-desc">Her happiness has a surprisingly delicious recipe.</span>
+    </div>
+    <div class="fav-card" tabindex="0" style="--d:0.26s">
+      <span class="pin"></span>
+      <span class="fav-icon">🏏</span>
+      <span class="fav-name">Cricket</span>
+      <span class="fav-desc">For the girl who can appreciate a good match.</span>
+    </div>
+    <div class="fav-card" tabindex="0" style="--d:0.33s">
+      <span class="pin"></span>
+      <span class="fav-icon">🎤</span>
+      <span class="fav-name">Jassi Gill</span>
+      <span class="fav-desc">Because good taste exists in music too.</span>
+    </div>
+    <div class="fav-card" tabindex="0" style="--d:0.40s">
+      <span class="pin"></span>
+      <span class="fav-icon">🏏</span>
+      <span class="fav-name">Shreyas Iyer</span>
+      <span class="fav-desc">One more name on the list of things Nisha genuinely likes.</span>
+    </div>
+    <div class="fav-card" tabindex="0" style="--d:0.47s">
+      <span class="pin"></span>
+      <span class="fav-icon">👗</span>
+      <span class="fav-name">Clothes</span>
+      <span class="fav-desc">Her style, her choices, her vibe.</span>
+    </div>
+    <div class="fav-card" tabindex="0" style="--d:0.54s">
+      <span class="pin"></span>
+      <span class="fav-icon">💍</span>
+      <span class="fav-name">South Indian Wedding Culture</span>
+      <span class="fav-desc">The colours, traditions, elegance and beauty she absolutely loves.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECTION 3: WHY YOU'RE SPECIAL ===================== -->
+<section id="special">
+  <div class="chapter" style="--line-color:var(--gold-brown)">
+    <span class="line" style="background:linear-gradient(90deg, transparent, var(--gold-brown))"></span>
+    <span class="chapter-title" style="color:var(--gold-brown)">why you're special</span>
+    <span class="line right" style="background:linear-gradient(90deg, var(--gold-brown), transparent)"></span>
+  </div>
+
+  <p class="special-line">You don't have to be <b>perfect</b> to be special.</p>
+  <p class="special-line">Your little habits, your choices, your way of talking — those tiny things are what make you uniquely <b>you</b>.</p>
+  <p class="special-line">You're not just someone I call my <b>bestie</b>; you're someone whose presence genuinely matters to me.</p>
+</section>
+
+<!-- ===================== FINAL SECTION ===================== -->
+<section id="final">
+  <div class="chapter">
+    <span class="line"></span>
+    <span class="chapter-title">a little something from your bestie</span>
+    <span class="line right"></span>
+  </div>
+
+  <div class="letter">
+    Nisha, my Decent Girl, I may tease you, annoy you, and sometimes act completely stupid around you, but one thing will always remain genuine — our friendship. I don't need a special reason to appreciate you; your presence itself is enough. I hope you always keep that beautiful individuality that makes you different from everyone else. Keep loving your black, your food, your cricket, your music, your clothes, your biryani and all those little things that make you smile. Life will keep changing, people will come and go, but I genuinely hope our friendship remains one of those simple, beautiful things that never needs a reason to stay. Stay exactly the way you are, Decent Girl. 🤍
+    <span class="sign">— always, your bestie</span>
+  </div>
+
+  <p class="made-with">Made with a little creativity, a lot of appreciation, and genuine friendship. 🖤</p>
+
+  <button class="replay-btn" id="replayBtn">Replay Our Little Story ✨</button>
+</section>
+
+<script>
+  // ---------- Ambient gold particles ----------
+  (function(){
+    const field = document.getElementById('particle-field');
+    const count = window.innerWidth < 600 ? 16 : 30;
+    for(let i=0;i<count;i++){
+      const p = document.createElement('div');
+      p.className='particle';
+      const size = Math.random()*3.5+1.5;
+      p.style.width = size+'px';
+      p.style.height = size+'px';
+      p.style.left = Math.random()*100+'vw';
+      p.style.bottom = (Math.random()*-20)+'vh';
+      p.style.animationDuration = (14+Math.random()*14)+'s';
+      p.style.animationDelay = (Math.random()*14)+'s';
+      field.appendChild(p);
+    }
+  })();
+
+  // ---------- Scroll reveal ----------
+  const revealEls = document.querySelectorAll('.chapter, .compliment, .special-line, .letter');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in-view');
+      }
+    });
+  }, { threshold:0.35 });
+  revealEls.forEach(el=>io.observe(el));
+
+  // ---------- Favourite cards tap ----------
+  document.querySelectorAll('.fav-card').forEach(card=>{
+    function toggle(){ card.classList.toggle('tapped'); }
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', (e)=>{
+      if(e.key==='Enter' || e.key===' '){ e.preventDefault(); toggle(); }
+    });
+  });
+
+  // ---------- Replay button ----------
+  document.getElementById('replayBtn').addEventListener('click', ()=>{
+    document.getElementById('hero').scrollIntoView({behavior:'smooth'});
+  });
+</script>
+
+</body>
+</html>
